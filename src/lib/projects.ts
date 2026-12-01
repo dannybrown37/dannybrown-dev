@@ -35,24 +35,6 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    name: "gtd",
-    description:
-      "A TUI, CLI, API, and self-hosted PWA for personal productivity built around Getting Things Done. Capture to an inbox, triage into projects with contexts and next actions, auto-reschedule recurring items, and run reviews grouped by Area of Focus.",
-    url: "https://github.com/dannybrown37/gtd",
-    tech: [
-      "Textual",
-      "Vanilla JS",
-      "Flask",
-      "Tailscale",
-      "Oracle Cloud",
-      "Python",
-    ],
-    blurb:
-      "Getting Things Done as a TUI, CLI, API, and self-hosted PWA: capture, triage, review.",
-    install: "uv tool install gtd-tui",
-    license: "MIT",
-  },
-  {
     name: "hamilhamilhamil",
     description:
       "CamelCamelCamel for Broadway: daily price and discount history from the TKTS board. Python scraper on a GitHub Actions cron, Next.js frontend on Vercel, Postgres in between.",
@@ -154,6 +136,25 @@ export const projects: Project[] = [
     live: true,
   },
   {
+    name: "idiom",
+    description:
+      "My UI library: plain HTML and CSS elements that read only theme tokens, with several themes to switch between. The site shows every element live with its code and a copy button.",
+    url: "https://idiom.dannybrown.dev",
+    blurb: "Plain HTML/CSS elements driven by theme tokens, with live themes.",
+    tech: ["Astro", "CSS", "HTML", "Vitest", "TypeScript"],
+    live: true,
+    license: "MIT",
+  },
+  {
+    name: "The Letter Station",
+    description:
+      "A phone-first learning game: stores, states, letters, snacks, restaurants, and videos. Plain HTML and JS, no build, no dependencies, installable to the home screen.",
+    url: "https://dannybrown37.github.io/the-letter-station/",
+    blurb: "Phone-first learning game in plain HTML/JS.",
+    tech: ["HTML", "CSS", "JavaScript", "PWA", "GitHub Pages"],
+    live: true,
+  },
+  {
     name: "dotfiles",
     description:
       "Shell config and global dev tooling. And also the sandbox where most of my projects start.",
@@ -174,6 +175,24 @@ export const projects: Project[] = [
     url: "https://www.dannybrown.dev",
     tech: ["Astro", "Tailwind", "TypeScript"],
     live: true,
+  },
+  {
+    name: "gtd",
+    description:
+      "A TUI, CLI, API, and self-hosted PWA for personal productivity built around Getting Things Done. Capture to an inbox, triage into projects with contexts and next actions, auto-reschedule recurring items, and run reviews grouped by Area of Focus. Archived: superseded by Tarn.",
+    url: "https://github.com/dannybrown37/gtd",
+    tech: [
+      "Textual",
+      "Vanilla JS",
+      "Flask",
+      "Tailscale",
+      "Oracle Cloud",
+      "Python",
+    ],
+    blurb:
+      "Getting Things Done as a TUI, CLI, API, and self-hosted PWA: capture, triage, review.",
+    install: "uv tool install gtd-tui",
+    license: "MIT",
   },
 ];
 
