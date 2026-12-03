@@ -9,8 +9,10 @@ import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
+import { bedRepos, unlistedRepos } from "../src/lib/garden-repos.ts";
 import { roundSvgPrecision } from "../src/lib/round-svg-precision.ts";
 
+const OWNER = "dannybrown37";
 const SOURCE = join(homedir(), ".claude", "ccgarden-plot.svg");
 const TARGET = join(import.meta.dirname, "..", "public", "ccgarden-plot.svg");
 
@@ -25,24 +27,77 @@ function alreadyFreshToday() {
   return modified === new Date().toDateString();
 }
 
+function publicRepos() {
+  const out = execFileSync(
+    "gh",
+    [
+      "repo",
+      "list",
+      OWNER,
+      "--visibility",
+      "public",
+      "--limit",
+      "1000",
+      "--json",
+      "name",
+      "--jq",
+      ".[].name",
+    ],
+    { encoding: "utf8" },
+  );
+  const names = out.split("\n").filter(Boolean);
+  if (names.length === 0) throw new Error("gh returned no public repos");
+  return names;
+}
+
+function renderGarden(extraArgs) {
+  execFileSync(
+    "ccgarden",
+    ["--plot", "--poster", "--no-open", "--output", SOURCE, ...extraArgs],
+    { stdio: "ignore" },
+  );
+  return readFileSync(SOURCE, "utf8");
+}
+
+// ccgarden can only exclude, so render once to learn which repos it draws,
+// then re-render without the ones GitHub doesn't confirm as public. The
+// second pass skips recording so both passes see the same data.
+function renderPublicGarden() {
+  const allowed = publicRepos();
+  const first = renderGarden([]);
+  if (bedRepos(first).length === 0) {
+    throw new Error("no beds found; ccgarden output format changed?");
+  }
+  const hidden = unlistedRepos(bedRepos(first), allowed);
+  const svg =
+    hidden.length === 0
+      ? first
+      : renderGarden([
+          "--no-record",
+          ...hidden.flatMap((repo) => ["--exclude-repo", repo]),
+        ]);
+  const leaked = unlistedRepos(bedRepos(svg), allowed);
+  if (leaked.length > 0) {
+    throw new Error(`non-public repos still drawn: ${leaked.length}`);
+  }
+  return svg;
+}
+
 function run() {
   if (!force && alreadyFreshToday()) {
     console.log("ccgarden: already regenerated today, skipping");
     return;
   }
 
+  let svg;
   try {
-    execFileSync(
-      "ccgarden",
-      ["--plot", "--poster", "--no-open", "--output", SOURCE],
-      { stdio: "ignore" },
-    );
+    svg = renderPublicGarden();
   } catch (error) {
     console.warn(`ccgarden: skipped (${error.message})`);
     return;
   }
 
-  const rounded = roundSvgPrecision(readFileSync(SOURCE, "utf8"));
+  const rounded = roundSvgPrecision(svg);
   writeFileSync(TARGET, rounded);
   execFileSync("git", ["add", TARGET]);
 

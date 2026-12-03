@@ -1,6 +1,3 @@
-# public/ccgarden*.svg are generated, ~700KB+, and single-line -- no fixer,
-# linter, or size check should have an opinion about it.
-exclude: ^public/ccgarden(-plot)?\.svg$
 default_install_hook_types: [pre-commit, pre-push]
 
 repos:
@@ -26,7 +23,7 @@ repos:
       # Biome refuses package-lock.json outright and errors when every
       # path it's handed is refused, so a lockfile-only commit fails.
       - id: biome
-        exclude: (^|/)package-lock\.json$
+        exclude: (^|/)package-lock\.json$|^public/ccgarden(-plot)?\.svg$
       - id: vitest
         types_or: [text]
         files: \.(ts|astro|md)$
@@ -44,12 +41,18 @@ repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
+      # public/ccgarden*.svg are generated, ~700KB+, and single-line -- no
+      # fixer or size check should have an opinion about them. The privacy
+      # hooks (block-private-terms, gitleaks) must still scan them.
       - id: end-of-file-fixer
+        exclude: &garden ^public/ccgarden(-plot)?\.svg$
       - id: trailing-whitespace
+        exclude: *garden
       - id: check-merge-conflict
       - id: check-json
       - id: check-yaml
       - id: check-added-large-files
+        exclude: *garden
 
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.1
