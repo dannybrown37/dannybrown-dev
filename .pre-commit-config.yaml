@@ -7,7 +7,7 @@ repos:
   # gitleaks finds credentials. This finds the strings that are only
   # sensitive because of who typed them, from a file outside the tree.
   - repo: https://github.com/dannybrown37/git-a-grip
-    rev: v0.16.2
+    rev: v0.16.4
     hooks:
       - id: block-private-terms
       - id: protect-branch
@@ -60,6 +60,6 @@ repos:
       - id: gitleaks
 
   - repo: https://github.com/woodruffw/zizmor-pre-commit
-    rev: v1.31.1
+    rev: v1.33.1
     hooks:
       - id: zizmor
