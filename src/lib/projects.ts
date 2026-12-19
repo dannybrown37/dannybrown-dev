@@ -199,3 +199,22 @@ export const projects: Project[] = [
 export function featuredProjects(all: Project[] = projects): Project[] {
   return all.filter((project) => project.featured);
 }
+
+export interface ProjectGroup {
+  title: string;
+  projects: Project[];
+}
+
+export function groupProjects(all: Project[] = projects): {
+  flagship: Project;
+  groups: ProjectGroup[];
+} {
+  const [flagship, ...rest] = all;
+  return {
+    flagship,
+    groups: [
+      { title: "Live sites", projects: rest.filter(({ live }) => live) },
+      { title: "Tools & packages", projects: rest.filter(({ live }) => !live) },
+    ],
+  };
+}

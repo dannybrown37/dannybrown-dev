@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { featuredProjects, type Project, projects } from "./projects";
+import {
+  featuredProjects,
+  groupProjects,
+  type Project,
+  projects,
+} from "./projects";
 
 const stub = (name: string, featured?: boolean): Project => ({
   name,
@@ -20,6 +25,32 @@ describe("featuredProjects", () => {
 
   it("returns nothing when none are featured", () => {
     expect(featuredProjects([stub("a"), stub("b")])).toEqual([]);
+  });
+});
+
+describe("groupProjects", () => {
+  it("leads with the first project, then splits live sites from tools", () => {
+    const live = (name: string): Project => ({ ...stub(name), live: true });
+    const { flagship, groups } = groupProjects([
+      live("a"),
+      stub("b"),
+      live("c"),
+      stub("d"),
+    ]);
+    expect(flagship.name).toBe("a");
+    expect(
+      groups.map(({ title, projects }) => [title, projects.map((p) => p.name)]),
+    ).toEqual([
+      ["Live sites", ["c"]],
+      ["Tools & packages", ["b", "d"]],
+    ]);
+  });
+
+  it("shows every project exactly once", () => {
+    const { flagship, groups } = groupProjects();
+    const shown = [flagship, ...groups.flatMap((group) => group.projects)];
+    expect(shown).toHaveLength(projects.length);
+    expect(new Set(shown)).toEqual(new Set(projects));
   });
 });
 
