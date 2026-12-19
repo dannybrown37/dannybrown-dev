@@ -4,6 +4,8 @@ dist/
 # A global-gitignore rule (`lib/`, from a Python template) otherwise swallows
 # src/lib -- our source, not build output.
 !src/lib/
+# coverage report
+coverage/
 # generated types
 .astro/
 
