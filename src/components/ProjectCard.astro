@@ -1,21 +1,41 @@
 ---
+import {
+  type ProjectStats,
+  projectFacts,
+  qualityNotes,
+  sourceUrl,
+} from "../lib/project-stats";
 import type { Project } from "../lib/projects";
+import ScoreRings from "./ScoreRings.astro";
 
 interface Props {
   project: Project;
   /** Home page: one screen has to hold three of these. */
   compact?: boolean;
+  stats?: ProjectStats;
+  flagship?: boolean;
 }
 
-const { project, compact = false } = Astro.props;
+const { project, compact = false, stats, flagship = false } = Astro.props;
+const facts = stats ? projectFacts(stats, Boolean(project.live)) : [];
+const notes = stats ? qualityNotes(stats) : [];
+const source = stats && project.live ? sourceUrl(stats) : undefined;
 const description = (compact && project.blurb) || project.description;
 ---
 
 <li
-  class="group border-line dark:border-line-dk hover:border-accent dark:hover:border-accent-dk hover:bg-accent/5 dark:hover:bg-accent-dk/10 relative rounded-r-md border-l py-3 pr-4 pl-5 transition-[background-color,border-color,transform] motion-safe:hover:translate-x-1 max-sm:py-2 max-sm:pr-3 max-sm:pl-4"
+  class:list={[
+    "group hover:border-accent dark:hover:border-accent-dk hover:bg-accent/5 dark:hover:bg-accent-dk/10 relative transition-[background-color,border-color,transform]",
+    flagship
+      ? "border-accent/50 dark:border-accent-dk/50 bg-paper-soft dark:bg-paper-soft-dk rounded-lg border p-6 max-sm:p-4"
+      : "border-line dark:border-line-dk rounded-r-md border-l py-3 pr-4 pl-5 motion-safe:hover:translate-x-1 max-sm:py-2 max-sm:pr-3 max-sm:pl-4",
+  ]}
 >
   <a
-    class="group-hover:text-accent dark:group-hover:text-accent-dk font-display inline-flex items-baseline gap-2 text-lg transition-colors after:absolute after:inset-0"
+    class:list={[
+      "group-hover:text-accent dark:group-hover:text-accent-dk font-display inline-flex items-baseline gap-2 transition-colors after:absolute after:inset-0",
+      flagship ? "text-3xl" : "text-lg",
+    ]}
     href={project.url}
     target="_blank"
     rel="noopener noreferrer"
@@ -77,10 +97,55 @@ const description = (compact && project.blurb) || project.description;
   >
     {
       project.tech.map((tech) => (
-        <li class="bg-paper-soft dark:bg-paper-soft-dk rounded-full px-2.5 py-1">
+        <li
+          class:list={[
+            "rounded-full px-2.5 py-1",
+            flagship
+              ? "bg-paper dark:bg-paper-dk"
+              : "bg-paper-soft dark:bg-paper-soft-dk",
+          ]}
+        >
           {tech}
         </li>
       ))
     }
   </ul>
+  {
+    stats && (
+      <div class="mt-4 flex flex-wrap items-center gap-x-8 gap-y-4">
+        {project.live && stats.lighthouse && (
+          <ScoreRings scores={stats.lighthouse} />
+        )}
+        {facts.length > 0 && (
+          <dl class="flex flex-wrap gap-x-6 gap-y-2">
+            {facts.map(({ value, label }) => (
+              <div class="flex flex-col-reverse">
+                <dt class="text-muted dark:text-muted-dk font-mono text-[11px]">
+                  {label}
+                </dt>
+                <dd class="font-mono text-lg leading-tight">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <p class="text-muted dark:text-muted-dk w-full font-mono text-xs leading-relaxed">
+          {notes.join(" · ")}
+          {source && (
+            <>
+              {notes.length > 0 && " · "}
+              <a
+                class="hover:text-ink dark:hover:text-ink-dk relative underline underline-offset-4"
+                href={source}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.name} source code`}
+              >
+                source
+              </a>
+            </>
+          )}
+        </p>
+      </div>
+    )
+  }
 </li>

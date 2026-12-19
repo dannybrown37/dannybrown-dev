@@ -11,6 +11,10 @@ wouldn't want indexed.
   frontmatter: `title`, `description`, `pubDate`, optional `updatedDate`, `tags`).
 - Pure logic (date/reading-time/etc.) lives in `src/lib/*.ts`, not inline in `.astro` files —
   keeps it unit-testable outside the Astro render pipeline.
+- Project stats on `/projects` come from the profile repo's `data.json`, fetched at build time
+  (`src/lib/project-stats.ts`) and matched by project name. If the fetch fails, the build warns and
+  the cards render without stats. A Monday cron in `deploy.yml` picks up the weekly refresh;
+  that build fails instead, so the live page stays.
 - Dates: always format with `formatDate` (`src/lib/format-date.ts`), which pins `timeZone: "UTC"`.
   Frontmatter dates are date-only; letting `Intl`/`Date` use the local timezone will render the
   wrong day for anyone not in UTC — this bit us once already.

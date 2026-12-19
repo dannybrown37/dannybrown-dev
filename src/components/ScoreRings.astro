@@ -1,0 +1,63 @@
+---
+import { type Lighthouse, scoreBand } from "../lib/project-stats";
+
+interface Props {
+  scores: Lighthouse;
+}
+
+const { scores } = Astro.props;
+const rings = [
+  { label: "Speed", score: scores.performance },
+  { label: "Access", score: scores.accessibility },
+  { label: "Practices", score: scores.best_practices },
+];
+const summary = `Lighthouse scores out of 100: performance ${scores.performance}, accessibility ${scores.accessibility}, best practices ${scores.best_practices}`;
+const strokes = {
+  good: "stroke-green-600 dark:stroke-green-400",
+  average: "stroke-amber-600 dark:stroke-amber-400",
+  poor: "stroke-red-600 dark:stroke-red-400",
+};
+---
+
+<div role="img" aria-label={summary} title={summary} class="flex gap-2">
+  {
+    rings.map(({ label, score }) => (
+      <div class="w-15 text-center">
+        <svg viewBox="0 0 44 44" class="mx-auto h-11 w-11" aria-hidden="true">
+          <circle
+            cx="22"
+            cy="22"
+            r="19"
+            fill="none"
+            stroke-width="3"
+            class="stroke-line dark:stroke-line-dk"
+          />
+          <circle
+            cx="22"
+            cy="22"
+            r="19"
+            fill="none"
+            stroke-width="3"
+            stroke-linecap="round"
+            pathLength="100"
+            stroke-dasharray={`${score} 100`}
+            transform="rotate(-90 22 22)"
+            class={strokes[scoreBand(score)]}
+          />
+          <text
+            x="22"
+            y="22"
+            text-anchor="middle"
+            dominant-baseline="central"
+            class="fill-ink dark:fill-ink-dk font-mono text-[13px]"
+          >
+            {score}
+          </text>
+        </svg>
+        <span class="text-muted dark:text-muted-dk mt-1 block font-mono text-[11px] whitespace-nowrap">
+          {label}
+        </span>
+      </div>
+    ))
+  }
+</div>
