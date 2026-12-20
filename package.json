@@ -13,6 +13,7 @@
     "astro": "astro",
     "test": "vitest run",
     "coverage": "vitest run --coverage",
+    "lighthouse": "npm run build && node scripts/lighthouse.ts dist",
     "blog": "node scripts/new-post.mjs",
     "ccgarden:sync": "node scripts/sync-ccgarden.mjs --force"
   },

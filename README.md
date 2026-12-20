@@ -19,6 +19,7 @@ pre-commit install   # or: prek install
 | `npm run dev`                     | Dev server at `localhost:4321`                    |
 | `npm run build`                   | Build to `dist/` (also validates post frontmatter) |
 | `npm run preview`                 | Serve the built `dist/`                           |
+| `npm run lighthouse`              | Build, then fail under 95 in Lighthouse performance, accessibility or best practices |
 | `npm test`                        | Vitest                                            |
 | `npm run blog -- "Title"`         | Scaffold a post; opens in VS Code or `$EDITOR`   |
 | `npm run ccgarden:sync`           | Regenerate the homepage garden SVG (see below)    |
