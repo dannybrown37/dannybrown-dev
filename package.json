@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "vitest run",
+    "coverage": "vitest run --coverage",
     "blog": "node scripts/new-post.mjs",
     "ccgarden:sync": "node scripts/sync-ccgarden.mjs --force"
   },
@@ -27,6 +28,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "@tailwindcss/typography": "^0.5.20",
+    "@vitest/coverage-v8": "^4.1.12",
     "astro-og-canvas": "^0.13.3",
     "canvaskit-wasm": "^0.42.0",
     "typescript": "7.0.2",

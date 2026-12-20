@@ -30,7 +30,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm audit
-      - run: npm test
+      # Fails if line coverage drops below the floor in vitest.config.ts.
+      - run: npm run coverage
 
   build:
     needs: test

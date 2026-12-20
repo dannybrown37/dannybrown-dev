@@ -24,6 +24,9 @@ wouldn't want indexed.
 - TDD: write the failing test in `src/lib/*.test.ts` before the implementation. Use
   `it.each` for parametrized cases.
 - `npm test` (Vitest), `npm run build` (must pass — catches content-schema errors Vitest won't).
+- `npm run coverage` is what CI runs: it fails under 85% line coverage (`vitest.config.ts`). It counts
+  `.ts` and `.mjs` files; `.astro` files aren't measured, one more reason to keep logic in `src/lib`.
+- Tests for routes live outside `src/pages`, where Astro would publish them as pages.
 - No comments unless explaining a non-obvious "why" (see the timezone note above for the bar).
 - Don't add, commit, or push — the user does that manually.
 - Discrete, reviewable steps; pause for feedback between them rather than building the whole
