@@ -26,6 +26,9 @@ wouldn't want indexed.
 - `npm test` (Vitest), `npm run build` (must pass — catches content-schema errors Vitest won't).
 - `npm run coverage` is what CI runs: it fails under 85% line coverage (`vitest.config.ts`). It counts
   `.ts` and `.mjs` files; `.astro` files aren't measured, one more reason to keep logic in `src/lib`.
+- `npm run lighthouse` builds, then `scripts/lighthouse.ts` takes the median of 3 mobile runs of the home
+  page after a warm-up. `.github/workflows/lighthouse.yml` fails a PR under 95 in performance,
+  accessibility or best practices. Same script as tarn's; keep them in step, never lower the floor.
 - Tests for routes live outside `src/pages`, where Astro would publish them as pages.
 - No comments unless explaining a non-obvious "why" (see the timezone note above for the bar).
 - Don't add, commit, or push — the user does that manually.
