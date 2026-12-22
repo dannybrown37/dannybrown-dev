@@ -58,7 +58,7 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    name: "music shader",
+    name: "Music Shader",
     description:
       "A browser music visualizer that hears kicks, snares, and hi-hats separately, follows timbre, melody, key, and section changes, and drives GLSL scenes with all of it. Drop in a song, then export frame-exact MP4s.",
     url: "https://shader.dannybrown.dev",
@@ -66,6 +66,7 @@ export const projects: Project[] = [
       "Drop in a song; GLSL scenes react to its drums, melody, and timbre.",
     tech: ["WebGL2", "GLSL", "Web Audio", "Vite", "TypeScript"],
     live: true,
+    license: "MIT",
   },
   {
     name: "cube-vision",
@@ -83,6 +84,7 @@ export const projects: Project[] = [
     blurb: "Learn to master your own songs, keyboard-first, with explainers.",
     tech: ["Web Audio", "Vite", "TypeScript"],
     live: true,
+    license: "MIT",
   },
   {
     name: "git-a-grip",
@@ -153,6 +155,7 @@ export const projects: Project[] = [
     blurb: "Phone-first learning game in plain HTML/JS.",
     tech: ["HTML", "CSS", "JavaScript", "PWA", "GitHub Pages"],
     live: true,
+    license: "MIT",
   },
   {
     name: "dotfiles",
@@ -175,6 +178,7 @@ export const projects: Project[] = [
     url: "https://www.dannybrown.dev",
     tech: ["Astro", "Tailwind", "TypeScript"],
     live: true,
+    license: "MIT",
   },
   {
     name: "gtd",
