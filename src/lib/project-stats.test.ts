@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   headlineFacts,
   loadProfileStats,
@@ -77,6 +77,10 @@ describe("parseProfileStats", () => {
 });
 
 describe("loadProfileStats", () => {
+  // The weekly CI run sets this to "schedule" for the whole suite, where loadProfileStats throws instead.
+  beforeEach(() => vi.stubEnv("GITHUB_EVENT_NAME", "push"));
+  afterEach(() => vi.unstubAllEnvs());
+
   it("returns the parsed stats", async () => {
     const body = { built: "2026-12-19", projects: [stats()] };
     expect(await loadProfileStats(respond(body))).toEqual(body);
@@ -100,12 +104,13 @@ describe("loadProfileStats", () => {
 });
 
 describe("loadProfileStats on the weekly refresh", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
   it("throws, so a failed download can't replace the live page", async () => {
     vi.stubEnv("GITHUB_EVENT_NAME", "schedule");
     await expect(loadProfileStats(respond({}, 500))).rejects.toThrow(
       "HTTP 500",
     );
-    vi.unstubAllEnvs();
   });
 });
 
