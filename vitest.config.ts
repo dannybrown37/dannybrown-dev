@@ -6,7 +6,7 @@ export default defineConfig({
       provider: "v8",
       include: ["src/**/*.ts", "scripts/**/*.mjs", "astro.config.mjs"],
       exclude: ["src/**/*.test.ts"],
-      thresholds: { lines: 85 },
+      thresholds: { lines: 99 },
     },
   },
 });

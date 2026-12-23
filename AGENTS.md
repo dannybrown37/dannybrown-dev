@@ -24,7 +24,7 @@ wouldn't want indexed.
 - TDD: write the failing test in `src/lib/*.test.ts` before the implementation. Use
   `it.each` for parametrized cases.
 - `npm test` (Vitest), `npm run build` (must pass — catches content-schema errors Vitest won't).
-- `npm run coverage` is what CI runs: it fails under 85% line coverage (`vitest.config.ts`). It counts
+- `npm run coverage` is what CI runs: it fails under 99% line coverage (`vitest.config.ts`). It counts
   `.ts` and `.mjs` files; `.astro` files aren't measured, one more reason to keep logic in `src/lib`.
 - `npm run lighthouse` builds, then `scripts/lighthouse.ts` takes the median of 3 mobile runs of the home
   page after a warm-up. `.github/workflows/lighthouse.yml` fails a PR under 95 in performance,
