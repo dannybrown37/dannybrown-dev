@@ -145,22 +145,22 @@ describe("collectRuns", () => {
       [0.71, 0.9, 0.95, 1, 0.1].map((p) => report(p)),
     );
     const { warmUp, runs } = await collectRuns(measure, [...CATEGORIES]);
-    expect(warmUp?.performance).toBe(71);
+    expect(warmUp.performance).toBe(71);
     expect(performance(runs)).toEqual([90, 95, 100]);
     expect(left).toHaveLength(1);
   });
 
-  test("replaces an unusable run", async () => {
-    const { measure } = from([
-      null,
-      null,
-      report(0.9),
-      report(null),
-      report(0.95),
-      report(1),
-    ]);
+  test.each<[string, (number | null)[]]>([
+    [
+      "a crashed warm-up, so the cold run never counts",
+      [null, 0.7, 0.9, 0.95, 1],
+    ],
+    ["a warm-up that crashed twice", [null, null, 0.7, 0.9, 0.95, 1]],
+    ["a counted run", [0.7, 0.9, null, 0.95, 1]],
+  ])("replaces %s", async (_name, perfs) => {
+    const { measure } = from(perfs.map((p) => (p === null ? null : report(p))));
     const { warmUp, runs } = await collectRuns(measure, [...CATEGORIES]);
-    expect(warmUp).toBeNull();
+    expect(warmUp.performance).toBe(70);
     expect(performance(runs)).toEqual([90, 95, 100]);
   });
 
