@@ -47,7 +47,7 @@ export type Report = {
   >;
 };
 type Run = { scores: Scores; report: Report };
-type Result = { warmUp: Scores | null; runs: Run[] };
+type Result = { warmUp: Scores; runs: Run[] };
 
 const HELP = `Usage: node scripts/lighthouse.ts <folder> [--gate <categories>]
 
@@ -114,25 +114,26 @@ export function failing(median: Scores, gate: Category[]): Category[] {
 /**
  * The first run on a fresh CI runner scored 71-90 for performance, the rest 92-100 (10 runners, 90
  * runs): Chrome is still loading from a cold disk. Each run has a new profile, so a warm-up can't
- * help the page itself.
+ * help the page itself. The first run that works is the warm-up: if Chrome crashes, the next run is
+ * still a cold one.
  */
 export async function collectRuns(
   measure: () => Promise<Report | null>,
   gate: Category[],
 ): Promise<Result> {
-  const first = await measure();
-  const warmUp = first && readScores(first, gate);
-  const runs: Run[] = [];
-  for (let i = 0; i < MAX_TRIES && runs.length < RUNS; i++) {
+  const usable: Run[] = [];
+  const maxTries = MAX_TRIES + 1;
+  for (let i = 0; i < maxTries && usable.length <= RUNS; i++) {
     const report = await measure();
     const scores = report && readScores(report, gate);
-    if (scores) runs.push({ scores, report });
+    if (scores) usable.push({ scores, report });
   }
+  const [warmUp, ...runs] = usable;
   if (runs.length < RUNS)
     throw new Error(
-      `only ${runs.length} usable runs of ${RUNS} in ${MAX_TRIES} tries`,
+      `only ${runs.length} usable runs of ${RUNS} in ${maxTries} tries, warm-up included`,
     );
-  return { warmUp, runs };
+  return { warmUp: warmUp.scores, runs };
 }
 
 export function lostPoints(report: Report, category: Category): string[] {
@@ -287,7 +288,7 @@ function table(
       : failing(median, [c]).length
         ? "FAIL"
         : "pass";
-    return `| ${c} | ${warmUp?.[c] ?? "-"} | ${runs.map((r) => r.scores[c] ?? "-").join(", ")} | ${median[c] ?? "-"} | ${state} |`;
+    return `| ${c} | ${warmUp[c] ?? "-"} | ${runs.map((r) => r.scores[c] ?? "-").join(", ")} | ${median[c] ?? "-"} | ${state} |`;
   });
   return [
     `| Lighthouse (mobile) | warm-up (not counted) | runs | median | floor ${FLOOR} |`,
